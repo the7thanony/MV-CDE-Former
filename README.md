@@ -53,12 +53,12 @@ Note: If torchcde installation fails via pip, install it via git: pip install gi
 
 * Run the preprocessing pipeline:
 
-### Step 1: Filter the cohort
+### Filter the cohort
 ```bash
 python -m src.data.cohort_selection
 ```
 
-### Step 2: Data Preprocessing 
+### Data Preprocessing 
 ```bash
 python -m src.data.finalize_dataset_multiview
 ```
