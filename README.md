@@ -28,6 +28,7 @@ Create a virtual environment and activate it:
 ```bash
 conda create -n mv-cde python=3.9
 conda activate mv-cde
+```
 Install Dependencies
 First, ensure you have the correct PyTorch version for your CUDA:
 
