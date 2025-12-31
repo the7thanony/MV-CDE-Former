@@ -56,10 +56,15 @@ Run the preprocessing pipeline:
 Bash
 
 # Step 1: Filter the cohort
-```python -m src.data.cohort_selection```
+```bash
+python -m src.data.cohort_selection
+```
 
-# Step 2: Preprocess images (Extract 2D slices, Normalize)
-```python -m src.data.finalize_dataset_multiview```
+# Step 2: Data Preprocessing 
+```bash
+python -m src.data.finalize_dataset_multiview
+```
+
 ### Train
 To train the MV-CDE-Former from scratch, run the following command. The args can be modified in train.py.
 
@@ -78,22 +83,22 @@ python run_ablation.py
 ### Test & Analysis
 We provide analysis tools to evaluate clinical utility and visualize trajectories:
 
-# Clinical Utility Analysis 
+### Clinical Utility Analysis 
 ```bash
 python analysis/converter_accuracy.py
 ```
 
-# t-SNE Visualization
+### t-SNE Visualization
 ```bash
 python analysis/tsne.py
 ```
 
-# Patient Trajectories
+### Patient Trajectories
 ```bash
 python analysis/visualize_trajectories.py
 ```
 
-# Stress Test 
+### Stress Test 
 ```bash
 python analysis/stress_test.py
 ```
