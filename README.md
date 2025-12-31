@@ -29,22 +29,22 @@ Create a virtual environment and activate it:
 conda create -n mv-cde python=3.9
 conda activate mv-cde
 ```
-Install Dependencies
+### Install Dependencies
 First, ensure you have the correct PyTorch version for your CUDA:
 
-Bash
-```
-pip install torch>=2.5.1 torchvision>=0.20.1 --index-url [https://download.pytorch.org/whl/cu121](https://download.pytorch.org/whl/cu121)
+
+```bash
+pip install torch>=2.5.1 torchvision>=0.20.1 --index-url https://download.pytorch.org/whl/cu121
 ```
 Then install the remaining requirements:
 
-Bash
-```
+
+```bash
 pip install -r requirements.txt
 ```
 Note: If torchcde installation fails via pip, install it via git: pip install git+https://github.com/patrick-kidger/torchcde.git
 
-Data Preparation
+### Data Preparation
 This project uses data from the Alzheimer's Disease Neuroimaging Initiative (ADNI).
 
 Download ADNI1 Screening 1.5T MRI scans from adni.loni.usc.edu.
@@ -60,33 +60,43 @@ Bash
 
 # Step 2: Preprocess images (Extract 2D slices, Normalize)
 ```python -m src.data.finalize_dataset_multiview```
-Train
+### Train
 To train the MV-CDE-Former from scratch, run the following command. The args can be modified in train.py.
 
 Bash
 
-```python train.py --epochs 40 --batch_size 8 --device cuda```
-Reproduce Ablation Studies
+```bash
+python train.py --epochs 40 --batch_size 8 --device cuda
+```
+
+### Reproduce Ablation Studies
 Run the rigorous comparison between MV-CDE-Former and baseline variants:
 
-Bash
-
-```python run_ablation.py```
-Test & Analysis
+```bash
+python run_ablation.py
+```
+### Test & Analysis
 We provide analysis tools to evaluate clinical utility and visualize trajectories:
 
-Bash
-
-# Clinical Utility Analysis (Risk stratification)
-```python analysis/converter_accuracy.py```
+# Clinical Utility Analysis 
+```bash
+python analysis/converter_accuracy.py
+```
 
 # t-SNE Visualization
-```python analysis/tsne.py```
+```bash
+python analysis/tsne.py
+```
 
 # Patient Trajectories
-```python analysis/visualize_trajectories.py```
+```bash
+python analysis/visualize_trajectories.py
+```
 
-# Stress Test (Reliability to missing data)
-```python analysis/stress_test.py```
-Acknowledgements
+# Stress Test 
+```bash
+python analysis/stress_test.py
+```
+
+### Acknowledgements
 Our work is inspired by Neural CDEs and adapts components from standard ResNet and Transformer implementations. We thank the ADNI investigators for providing the data used in this study.
