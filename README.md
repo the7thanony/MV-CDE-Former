@@ -45,30 +45,26 @@ pip install -r requirements.txt
 Note: If torchcde installation fails via pip, install it via git: pip install git+https://github.com/patrick-kidger/torchcde.git
 
 ### Data Preparation
-This project uses data from the Alzheimer's Disease Neuroimaging Initiative (ADNI).
+* This project uses data from the Alzheimer's Disease Neuroimaging Initiative (ADNI).
 
-Download ADNI1 Screening 1.5T MRI scans from adni.loni.usc.edu.
+* Download ADNI1 Screening 1.5T MRI scans from [adni.loni.usc.edu](https://adni.loni.usc.edu/).
 
-Organize your raw .nii files and metadata CSVs.
+* Organize your raw .nii files and metadata CSVs.
 
-Run the preprocessing pipeline:
+* Run the preprocessing pipeline:
 
-Bash
-
-# Step 1: Filter the cohort
+### Step 1: Filter the cohort
 ```bash
 python -m src.data.cohort_selection
 ```
 
-# Step 2: Data Preprocessing 
+### Step 2: Data Preprocessing 
 ```bash
 python -m src.data.finalize_dataset_multiview
 ```
 
 ### Train
 To train the MV-CDE-Former from scratch, run the following command. The args can be modified in train.py.
-
-Bash
 
 ```bash
 python train.py --epochs 40 --batch_size 8 --device cuda
@@ -81,7 +77,7 @@ Run the rigorous comparison between MV-CDE-Former and baseline variants:
 python run_ablation.py
 ```
 ### Test & Analysis
-We provide analysis tools to evaluate clinical utility and visualize trajectories:
+We provide analysis tools to evaluate and test the clinical utility of our model and visualize trajectories:
 
 ### Clinical Utility Analysis 
 ```bash
