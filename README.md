@@ -33,13 +33,15 @@ Install Dependencies
 First, ensure you have the correct PyTorch version for your CUDA:
 
 Bash
-
+```
 pip install torch>=2.5.1 torchvision>=0.20.1 --index-url [https://download.pytorch.org/whl/cu121](https://download.pytorch.org/whl/cu121)
+```
 Then install the remaining requirements:
 
 Bash
-
+```
 pip install -r requirements.txt
+```
 Note: If torchcde installation fails via pip, install it via git: pip install git+https://github.com/patrick-kidger/torchcde.git
 
 Data Preparation
@@ -54,37 +56,37 @@ Run the preprocessing pipeline:
 Bash
 
 # Step 1: Filter the cohort
-python -m src.data.cohort_selection
+```python -m src.data.cohort_selection```
 
 # Step 2: Preprocess images (Extract 2D slices, Normalize)
-python -m src.data.finalize_dataset_multiview
+```python -m src.data.finalize_dataset_multiview```
 Train
 To train the MV-CDE-Former from scratch, run the following command. The args can be modified in train.py.
 
 Bash
 
-python train.py --epochs 40 --batch_size 8 --device cuda
+```python train.py --epochs 40 --batch_size 8 --device cuda```
 Reproduce Ablation Studies
 Run the rigorous comparison between MV-CDE-Former and baseline variants:
 
 Bash
 
-python run_ablation.py
+```python run_ablation.py```
 Test & Analysis
 We provide analysis tools to evaluate clinical utility and visualize trajectories:
 
 Bash
 
 # Clinical Utility Analysis (Risk stratification)
-python analysis/converter_accuracy.py
+```python analysis/converter_accuracy.py```
 
 # t-SNE Visualization
-python analysis/tsne.py
+```python analysis/tsne.py```
 
 # Patient Trajectories
-python analysis/visualize_trajectories.py
+```python analysis/visualize_trajectories.py```
 
 # Stress Test (Reliability to missing data)
-python analysis/stress_test.py
+```python analysis/stress_test.py```
 Acknowledgements
 Our work is inspired by Neural CDEs and adapts components from standard ResNet and Transformer implementations. We thank the ADNI investigators for providing the data used in this study.
