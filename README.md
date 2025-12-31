@@ -45,13 +45,13 @@ pip install -r requirements.txt
 Note: If torchcde installation fails via pip, install it via git: pip install git+https://github.com/patrick-kidger/torchcde.git
 
 ### Data Preparation
-* This project uses data from the Alzheimer's Disease Neuroimaging Initiative (ADNI).
+This project uses data from the Alzheimer's Disease Neuroimaging Initiative (ADNI).
 
-* Download ADNI1 Screening 1.5T MRI scans from [adni.loni.usc.edu](https://adni.loni.usc.edu/).
+1. Download ADNI1 Screening 1.5T MRI scans from [adni.loni.usc.edu](https://adni.loni.usc.edu/).
 
-* Organize your raw .nii files and metadata CSVs.
+2. Organize your raw .nii files and metadata CSVs.
 
-* Run the preprocessing pipeline:
+3. Run the preprocessing pipeline:
 
 ### Filter the cohort
 ```bash
